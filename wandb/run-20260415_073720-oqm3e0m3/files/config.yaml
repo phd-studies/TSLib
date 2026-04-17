@@ -1,0 +1,291 @@
+_wandb:
+    value:
+        cli_version: 0.25.1
+        e:
+            x7k9d4wf00wwl7scph0eab1fx70ialmz:
+                args:
+                    - --task_name
+                    - long_term_forecast
+                    - --is_training
+                    - "1"
+                    - --root_path
+                    - ./dataset/ETT-small/
+                    - --data_path
+                    - ETTh1.csv
+                    - --model_id
+                    - ETTh1_96_24
+                    - --model
+                    - FEDformer
+                    - --data
+                    - ETTh1
+                    - --features
+                    - M
+                    - --seq_len
+                    - "96"
+                    - --label_len
+                    - "48"
+                    - --pred_len
+                    - "24"
+                    - --e_layers
+                    - "2"
+                    - --d_layers
+                    - "1"
+                    - --factor
+                    - "3"
+                    - --enc_in
+                    - "7"
+                    - --dec_in
+                    - "7"
+                    - --c_out
+                    - "7"
+                    - --des
+                    - Exp
+                    - --itr
+                    - "1"
+                codePath: run.py
+                codePathLocal: run.py
+                cpu_count: 1
+                cpu_count_logical: 2
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "253055008768"
+                        used: "56452603904"
+                email: binoy.george@mavs.uta.edu
+                executable: /usr/bin/python3
+                git:
+                    commit: 28f2bedab3fa3497e9a8cd2e84537ffcbfddc029
+                    remote: https://github.com/thuml/Time-Series-Library.git
+                gpu: Tesla T4
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Turing
+                      cudaCores: 2560
+                      memoryTotal: "16106127360"
+                      name: Tesla T4
+                      uuid: GPU-92ba798a-30a5-2a91-567a-152bbd4310ed
+                host: 0368e11d615a
+                memory:
+                    total: "13605826560"
+                os: Linux-6.6.113+-x86_64-with-glibc2.35
+                program: /content/drive/MyDrive/TimeSeriesWorkspace/Time-Series-Library/run.py
+                python: CPython 3.12.13
+                root: /content/drive/MyDrive/TimeSeriesWorkspace/Time-Series-Library
+                startedAt: "2026-04-15T07:37:20.823698Z"
+                writerId: x7k9d4wf00wwl7scph0eab1fx70ialmz
+        m: []
+        python_version: 3.12.13
+        t:
+            "1":
+                - 1
+                - 5
+                - 49
+                - 51
+                - 53
+                - 105
+            "2":
+                - 1
+                - 5
+                - 49
+                - 51
+                - 53
+                - 105
+            "3":
+                - 13
+                - 16
+            "4": 3.12.13
+            "5": 0.25.1
+            "12": 0.25.1
+            "13": linux-x86_64
+activation:
+    value: gelu
+alpha:
+    value: 0.1
+anomaly_ratio:
+    value: 0.25
+augmentation_ratio:
+    value: 0
+batch_size:
+    value: 32
+c_out:
+    value: 7
+channel_independence:
+    value: 1
+checkpoints:
+    value: ./checkpoints/
+conv_channel:
+    value: 32
+d_conv:
+    value: 4
+d_ff:
+    value: 2048
+d_layers:
+    value: 1
+d_model:
+    value: 512
+data:
+    value: ETTh1
+data_path:
+    value: ETTh1.csv
+dec_in:
+    value: 7
+decomp_method:
+    value: moving_avg
+des:
+    value: Exp
+device:
+    value: cuda:0
+devices:
+    value: 0,1,2,3
+discdtw:
+    value: false
+discsdtw:
+    value: false
+distil:
+    value: true
+down_sampling_layers:
+    value: 0
+down_sampling_method:
+    value: null
+down_sampling_window:
+    value: 1
+dropout:
+    value: 0.1
+dtwwarp:
+    value: false
+e_layers:
+    value: 2
+embed:
+    value: timeF
+enc_in:
+    value: 7
+expand:
+    value: 2
+extra_tag:
+    value: ""
+factor:
+    value: 3
+features:
+    value: M
+freq:
+    value: h
+gcn_depth:
+    value: 2
+gcn_dropout:
+    value: 0.3
+gpu:
+    value: 0
+gpu_type:
+    value: cuda
+individual:
+    value: false
+inverse:
+    value: false
+is_training:
+    value: 1
+itr:
+    value: 1
+jitter:
+    value: false
+label_len:
+    value: 48
+learning_rate:
+    value: 0.0001
+loss:
+    value: MSE
+lradj:
+    value: type1
+magwarp:
+    value: false
+mask_rate:
+    value: 0.25
+model:
+    value: FEDformer
+model_id:
+    value: ETTh1_96_24
+moving_avg:
+    value: 25
+n_heads:
+    value: 8
+node_dim:
+    value: 10
+num_kernels:
+    value: 6
+num_workers:
+    value: 10
+p_hidden_dims:
+    value:
+        - 128
+        - 128
+p_hidden_layers:
+    value: 2
+patch_len:
+    value: 16
+patience:
+    value: 3
+permutation:
+    value: false
+pos:
+    value: 1
+pred_len:
+    value: 24
+propalpha:
+    value: 0.3
+randompermutation:
+    value: false
+root_path:
+    value: ./dataset/ETT-small/
+rotation:
+    value: false
+scaling:
+    value: false
+seasonal_patterns:
+    value: Monthly
+seed:
+    value: 2
+seg_len:
+    value: 96
+seq_len:
+    value: 96
+shapedtwwarp:
+    value: false
+skip_channel:
+    value: 32
+spawner:
+    value: false
+target:
+    value: OT
+task_name:
+    value: long_term_forecast
+timewarp:
+    value: false
+top_k:
+    value: 5
+top_p:
+    value: 0.5
+train_epochs:
+    value: 10
+tv_B:
+    value: 0
+tv_C:
+    value: 0
+tv_dt:
+    value: 0
+use_D:
+    value: 0
+use_amp:
+    value: false
+use_dtw:
+    value: false
+use_gpu:
+    value: true
+use_multi_gpu:
+    value: false
+use_norm:
+    value: 1
+wdba:
+    value: false
+windowslice:
+    value: false
+windowwarp:
+    value: false

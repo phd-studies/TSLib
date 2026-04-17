@@ -1,3 +1,5 @@
+import wandb
+
 from data_provider.data_factory import data_provider
 from exp.exp_basic import Exp_Basic
 from utils.tools import EarlyStopping, adjust_learning_rate, visual
@@ -7,6 +9,8 @@ import torch.nn as nn
 from torch import optim
 import os
 import time
+import wandb
+import matplotlib.pyplot as plt
 import warnings
 import numpy as np
 from utils.dtw_metric import dtw, accelerated_dtw
@@ -93,6 +97,12 @@ class Exp_Long_Term_Forecast(Exp_Basic):
         if self.args.use_amp:
             scaler = torch.cuda.amp.GradScaler()
 
+        wandb.init(
+            project="time-series-library",
+            name=f"{self.args.model}_{self.args.data}_{self.args.pred_len}",
+            config=vars(self.args)
+        )
+
         for epoch in range(self.args.train_epochs):
             iter_count = 0
             train_loss = []
@@ -138,6 +148,16 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     iter_count = 0
                     time_now = time.time()
 
+                    # --- CUSTOM WANDB METRICS LOG ---
+                    if wandb.run is not None:
+                        # Log the loss, the current epoch, and the total absolute iteration
+                        wandb.log({
+                            "Train/Loss": loss.item(),
+                            "Train/Epoch": epoch + 1,
+                            "Train/Global_Step": i + 1 + (epoch * train_steps)
+                        })
+                    # --------------------------------
+
                 if self.args.use_amp:
                     scaler.scale(loss).backward()
                     scaler.step(model_optim)
@@ -151,8 +171,27 @@ class Exp_Long_Term_Forecast(Exp_Basic):
             vali_loss = self.vali(vali_data, vali_loader, criterion)
             test_loss = self.vali(test_data, test_loader, criterion)
 
+            wandb.log({
+                "epoch": epoch,
+                "train_loss": train_loss,
+                "val_loss": vali_loss,
+                "test_loss": test_loss,
+                "learning_rate": model_optim.param_groups[0]['lr']
+            })
+
             print("Epoch: {0}, Steps: {1} | Train Loss: {2:.7f} Vali Loss: {3:.7f} Test Loss: {4:.7f}".format(
                 epoch + 1, train_steps, train_loss, vali_loss, test_loss))
+
+            # --- CUSTOM WANDB EPOCH LOG ---
+            if wandb.run is not None:
+                wandb.log({
+                    "Epoch_Metrics/Train_Loss": train_loss,
+                    "Epoch_Metrics/Vali_Loss": vali_loss,
+                    "Epoch_Metrics/Test_Loss": test_loss,
+                    "Epoch_Metrics/Epoch": epoch + 1
+                })
+            # ------------------------------
+            
             early_stopping(vali_loss, self.model, path)
             if early_stopping.early_stop:
                 print("Early stopping")
@@ -162,6 +201,8 @@ class Exp_Long_Term_Forecast(Exp_Basic):
 
         best_model_path = path + '/' + 'checkpoint.pth'
         self.model.load_state_dict(torch.load(best_model_path))
+
+        wandb.finish()
 
         return self.model
 

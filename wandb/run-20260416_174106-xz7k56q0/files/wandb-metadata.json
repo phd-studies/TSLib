@@ -1,0 +1,80 @@
+{
+  "os": "Linux-6.6.113+-x86_64-with-glibc2.35",
+  "python": "CPython 3.12.13",
+  "startedAt": "2026-04-16T17:41:06.154554Z",
+  "args": [
+    "--is_training",
+    "1",
+    "--model_id",
+    "dmmpp_onestep_DLinear",
+    "--model",
+    "DLinear",
+    "--task_name",
+    "long_term_forecast",
+    "--data",
+    "custom",
+    "--root_path",
+    "/content/drive/MyDrive/TimeSeriesWorkspace/Time-Series-Library/",
+    "--data_path",
+    "dmmpp_workload.csv",
+    "--features",
+    "MS",
+    "--target",
+    "CPU",
+    "--seq_len",
+    "96",
+    "--label_len",
+    "0",
+    "--pred_len",
+    "1",
+    "--enc_in",
+    "2",
+    "--dec_in",
+    "2",
+    "--c_out",
+    "1",
+    "--des",
+    "Exp",
+    "--itr",
+    "1",
+    "--train_epochs",
+    "10",
+    "--batch_size",
+    "32"
+  ],
+  "program": "/content/drive/MyDrive/TimeSeriesWorkspace/Time-Series-Library/run.py",
+  "codePath": "run.py",
+  "codePathLocal": "run.py",
+  "git": {
+    "remote": "https://github.com/thuml/Time-Series-Library.git",
+    "commit": "28f2bedab3fa3497e9a8cd2e84537ffcbfddc029"
+  },
+  "email": "binoy.george@mavs.uta.edu",
+  "root": "/content/drive/MyDrive/TimeSeriesWorkspace/Time-Series-Library",
+  "host": "869ca42b54d4",
+  "executable": "/usr/bin/python3",
+  "cpu_count": 1,
+  "cpu_count_logical": 2,
+  "gpu": "Tesla T4",
+  "gpu_count": 1,
+  "disk": {
+    "/": {
+      "total": "253055008768",
+      "used": "56289030144"
+    }
+  },
+  "memory": {
+    "total": "13605834752"
+  },
+  "gpu_nvidia": [
+    {
+      "name": "Tesla T4",
+      "memoryTotal": "16106127360",
+      "cudaCores": 2560,
+      "architecture": "Turing",
+      "uuid": "GPU-70427960-e3f7-1bfa-8d02-93a5ae34c3da"
+    }
+  ],
+  "cudaVersion": "13.0",
+  "writerId": "mm3j128vo4ohrak9rvbfjdqtfd5qz4gs"
+}
